@@ -77,6 +77,10 @@ class WP_ZABBIX_SiteHealth_Controller extends WP_REST_Controller
         }
         require_once ABSPATH . 'wp-admin/includes/update.php';
         require_once ABSPATH . 'wp-admin/includes/misc.php';
+        
+        if (!function_exists('get_home_path')) {
+            require_once ABSPATH . 'wp-admin/includes/file.php';
+        }
 
         WP_Debug_Data::check_for_updates();
 
